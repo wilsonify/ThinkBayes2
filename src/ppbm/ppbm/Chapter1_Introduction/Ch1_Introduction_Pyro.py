@@ -259,15 +259,15 @@ if __name__=="__main__":
     y = torch.exp(d.log_prob(x))
 
     colours = ["#348ABD", "#A60628"]
-    plt.bar(x.flatten(), y[:, 0], color=colours[0],
+    plt.bar(x.flatten(start_dim=0), y[:, 0], color=colours[0],
             label="$\lambda = %.1f$" % lambda_[0], alpha=0.60,
             edgecolor=colours[0], lw="3")
 
-    plt.bar(x.flatten(), y[:, 1], color=colours[1],
+    plt.bar(x.flatten(start_dim=0), y[:, 1], color=colours[1],
             label="$\lambda = %.1f$" % lambda_[1], alpha=0.60,
             edgecolor=colours[1], lw="3")
 
-    plt.xticks(x.flatten().numpy() + 0.4, x.flatten().numpy().astype(int))
+    plt.xticks(x.flatten(start_dim=0).numpy() + 0.4, x.flatten(start_dim=0).numpy().astype(int))
     plt.legend()
     plt.ylabel("probability of $k$")
     plt.xlabel("$k$")
@@ -297,9 +297,9 @@ if __name__=="__main__":
 
     # +
     for i, c in enumerate(colours):
-        plt.plot(x.flatten(), y[:, i], lw=3,
+        plt.plot(x.flatten(start_dim=0), y[:, i], lw=3,
                  color=c, label="$\lambda = %.1f$" % lambda_[i])
-        plt.fill_between(x.flatten(), y[:, i], color=c, alpha=.33)
+        plt.fill_between(x.flatten(start_dim=0), y[:, i], color=c, alpha=.33)
 
     plt.legend()
     plt.ylabel("PDF at $z$")

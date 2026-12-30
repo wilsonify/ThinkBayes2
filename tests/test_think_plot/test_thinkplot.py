@@ -21,23 +21,35 @@ except ImportError as e:
 
 def test_thinkplot_import():
     """Test that thinkplot can be imported."""
-    assert thinkplot is not None
+    if not (thinkplot is not None):
+        pytest.fail("assertion failed: thinkplot is not None")
 
 
 def test_thinkplot_basic_functions():
     """Test basic thinkplot functions exist."""
     # Check that common plotting functions exist
-    assert hasattr(thinkplot, 'Plot')
-    assert hasattr(thinkplot, 'Show')
-    assert hasattr(thinkplot, 'Save')
-    assert hasattr(thinkplot, 'Config')
-    assert hasattr(thinkplot, 'PrePlot')
-    assert hasattr(thinkplot, 'Hist')
-    assert hasattr(thinkplot, 'Pmf')
-    assert hasattr(thinkplot, 'Cdf')
-    assert hasattr(thinkplot, 'Scatter')
-    assert hasattr(thinkplot, 'Bar')
-    assert hasattr(thinkplot, 'FillBetween')
+    if not (hasattr(thinkplot, 'Plot')):
+        pytest.fail("assertion failed: hasattr(thinkplot, 'Plot')")
+    if not (hasattr(thinkplot, 'Show')):
+        pytest.fail("assertion failed: hasattr(thinkplot, 'Show')")
+    if not (hasattr(thinkplot, 'Save')):
+        pytest.fail("assertion failed: hasattr(thinkplot, 'Save')")
+    if not (hasattr(thinkplot, 'Config')):
+        pytest.fail("assertion failed: hasattr(thinkplot, 'Config')")
+    if not (hasattr(thinkplot, 'PrePlot')):
+        pytest.fail("assertion failed: hasattr(thinkplot, 'PrePlot')")
+    if not (hasattr(thinkplot, 'Hist')):
+        pytest.fail("assertion failed: hasattr(thinkplot, 'Hist')")
+    if not (hasattr(thinkplot, 'Pmf')):
+        pytest.fail("assertion failed: hasattr(thinkplot, 'Pmf')")
+    if not (hasattr(thinkplot, 'Cdf')):
+        pytest.fail("assertion failed: hasattr(thinkplot, 'Cdf')")
+    if not (hasattr(thinkplot, 'Scatter')):
+        pytest.fail("assertion failed: hasattr(thinkplot, 'Scatter')")
+    if not (hasattr(thinkplot, 'Bar')):
+        pytest.fail("assertion failed: hasattr(thinkplot, 'Bar')")
+    if not (hasattr(thinkplot, 'FillBetween')):
+        pytest.fail("assertion failed: hasattr(thinkplot, 'FillBetween')")
 
 
 def test_thinkplot_config():
@@ -76,12 +88,15 @@ def test_thinkplot_show_save():
 def test_thinkplot_file_exists():
     """Test that thinkplot source file exists and has content."""
     thinkplot_path = '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/think-plot/thinkplot/thinkplot.py'
-    assert os.path.exists(thinkplot_path)
+    if not (os.path.exists(thinkplot_path)):
+        pytest.fail("assertion failed: os.path.exists(thinkplot_path)")
     
     with open(thinkplot_path, 'r') as f:
         content = f.read()
-        assert len(content) > 0
-        assert 'def' in content  # Should have function definitions
+        if not (len(content) > 0):
+            pytest.fail("assertion failed: len(content) > 0")
+        if not ('def' in content):  # Should have function definitions
+            pytest.fail("assertion failed: 'def' in content")
 
 
 def test_thinkplot_basic_plotting():
@@ -197,9 +212,11 @@ def test_thinkplot_save_to_file():
         try:
             thinkplot.Save(save_path)
             # Check if file was created
-            assert os.path.exists(save_path)
-            assert os.path.getsize(save_path) > 0
-        except:
+            if not (os.path.exists(save_path)):
+                pytest.fail("assertion failed: os.path.exists(save_path)")
+            if not (os.path.getsize(save_path) > 0):
+                pytest.fail("assertion failed: os.path.getsize(save_path) > 0")
+        except (OSError, RuntimeError, ValueError):
             pass  # Might fail in some environments
 
 

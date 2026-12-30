@@ -23,12 +23,14 @@ class TestBasicImports:
         """Test think-bayes module import."""
         try:
             import thinkbayes
-            assert thinkbayes is not None
+            if not (thinkbayes is not None):
+                pytest.fail("assertion failed: thinkbayes is not None")
             
             # Test core classes exist
             core_classes = ['Hist', 'Pmf', 'Cdf', 'Suite', 'Pdf', 'Joint']
             for cls in core_classes:
-                assert hasattr(thinkbayes, cls), f"Missing {cls} in thinkbayes"
+                if not (hasattr(thinkbayes, cls), f"Missing {cls} in thinkbayes"):
+                    pytest.fail("assertion failed: hasattr(thinkbayes, cls), f'Missing {cls} in thinkbayes'")
                 
         except ImportError as e:
             pytest.skip(f"thinkbayes not available: {e}")
@@ -38,9 +40,12 @@ class TestBasicImports:
         try:
             from think_base.src.bayes import thinkbayes, thinkplot, thinkstats
             
-            assert thinkbayes is not None
-            assert thinkplot is not None
-            assert thinkstats is not None
+            if not (thinkbayes is not None):
+                pytest.fail("assertion failed: thinkbayes is not None")
+            if not (thinkplot is not None):
+                pytest.fail("assertion failed: thinkplot is not None")
+            if not (thinkstats is not None):
+                pytest.fail("assertion failed: thinkstats is not None")
             
         except ImportError as e:
             pytest.skip(f"think-base modules not available: {e}")
@@ -49,7 +54,8 @@ class TestBasicImports:
         """Test think-plot module import."""
         try:
             import thinkplot
-            assert thinkplot is not None
+            if not (thinkplot is not None):
+                pytest.fail("assertion failed: thinkplot is not None")
             
             # Test plotting functions exist
             plotting_functions = [
@@ -58,7 +64,8 @@ class TestBasicImports:
             ]
             
             for func in plotting_functions:
-                assert hasattr(thinkplot, func), f"Missing {func} in thinkplot"
+                if not (hasattr(thinkplot, func), f"Missing {func} in thinkplot"):
+                    pytest.fail("assertion failed: hasattr(thinkplot, func), f'Missing {func} in thinkplot'")
                 
         except ImportError as e:
             pytest.skip(f"thinkplot not available: {e}")
@@ -77,17 +84,22 @@ class TestBasicFunctionality:
             # Test creating a simple histogram
             data = [1, 2, 2, 3, 3, 3]
             hist = thinkbayes.Hist(data)
-            assert hist[1] == 1
-            assert hist[2] == 2
-            assert hist[3] == 3
+            if not (hist[1] == 1):
+                pytest.fail("assertion failed: hist[1] == 1")
+            if not (hist[2] == 2):
+                pytest.fail("assertion failed: hist[2] == 2")
+            if not (hist[3] == 3):
+                pytest.fail("assertion failed: hist[3] == 3")
             
             # Test creating a PMF
             pmf = thinkbayes.Pmf(data)
-            assert len(pmf) > 0
+            if not (len(pmf) > 0):
+                pytest.fail("assertion failed: len(pmf) > 0")
             
             # Test creating a CDF
             cdf = thinkbayes.Cdf(data)
-            assert len(cdf) > 0
+            if not (len(cdf) > 0):
+                pytest.fail("assertion failed: len(cdf) > 0")
             
         except ImportError:
             pytest.skip("thinkbayes not available")
@@ -104,26 +116,31 @@ class TestBasicFunctionality:
             # Test statistical functions
             data = [1, 2, 3, 4, 5]
             mean = thinkstats.Mean(data)
-            assert mean == 3.0
+            if not (mean == 3.0):
+                pytest.fail("assertion failed: mean == 3.0")
             
             var = thinkstats.Var(data)
-            assert var == 2.0
+            if not (var == 2.0):
+                pytest.fail("assertion failed: var == 2.0")
             
             # Test thinkbayes functionality (handle different API)
             try:
                 hist = thinkbayes.Hist(data)
-                assert hist.Total() == 5
+                if not (hist.Total() == 5):
+                    pytest.fail("assertion failed: hist.Total() == 5")
             except AttributeError:
                 # Different API - try alternative
                 try:
                     hist = thinkbayes.Hist()
                     for value in data:
                         hist.Increment(value)
-                    assert hist.Total() == 5
+                    if not (hist.Total() == 5):
+                        pytest.fail("assertion failed: hist.Total() == 5")
                 except:
                     # If histogram doesn't work, test other functionality
                     pmf = thinkbayes.Pmf(data)
-                    assert len(pmf) > 0
+                    if not (len(pmf) > 0):
+                        pytest.fail("assertion failed: len(pmf) > 0")
             
         except ImportError:
             pytest.skip("think-base not available")
@@ -166,12 +183,15 @@ class TestFileExistence:
         ]
         
         for file_path in important_files:
-            assert os.path.exists(file_path), f"Source file missing: {file_path}"
+            if not (os.path.exists(file_path), f"Source file missing: {file_path}"):
+                pytest.fail("assertion failed: os.path.exists(file_path), f'Source file missing: {file_path")
             
             with open(file_path, 'r') as f:
                 content = f.read()
-                assert len(content) > 0, f"Source file empty: {file_path}"
-                assert 'def' in content or 'class' in content, f"Source file has no functions/classes: {file_path}"
+                if not (len(content) > 0, f"Source file empty: {file_path}"):
+                    pytest.fail("assertion failed: len(content) > 0, f'Source file empty: {file_path}'")
+                if not ('def' in content or 'class' in content, f"Source file has no functions/classes: {file_path}"):
+                    pytest.fail("assertion failed: 'def' in content or 'class' in content, f'Source file has no")
                 
     def test_example_files_exist(self):
         """Test that example files exist."""
@@ -189,7 +209,8 @@ class TestFileExistence:
                     if os.path.exists(file_path):
                         with open(file_path, 'r') as f:
                             content = f.read()
-                            assert len(content) > 0, f"Example file empty: {file_path}"
+                            if not (len(content) > 0, f"Example file empty: {file_path}"):
+                                pytest.fail("assertion failed: len(content) > 0, f'Example file empty: {file_path}'")
 
 
 class TestDependencies:
@@ -206,12 +227,15 @@ class TestDependencies:
             pytest.fail(f"Scientific computing dependency missing: {e}")
             
         # Test basic functionality
-        assert np.array([1, 2, 3]).sum() == 6
-        assert len(pd.DataFrame({'a': [1, 2, 3]})) == 3
+        if not (np.array([1, 2, 3]).sum() == 6):
+            pytest.fail("assertion failed: np.array([1, 2, 3]).sum() == 6")
+        if not (len(pd.DataFrame({'a': [1, 2, 3]})) == 3):
+            pytest.fail("assertion failed: len(pd.DataFrame({'a': [1, 2, 3]})) == 3")
         
     def test_python_version(self):
         """Test Python version compatibility."""
-        assert sys.version_info >= (3, 7), "Python 3.7+ required"
+        if not (sys.version_info >= (3, 7), "Python 3.7+ required"):
+            pytest.fail("assertion failed: sys.version_info >= (3, 7), 'Python 3.7+ required'")
 
 
 if __name__ == "__main__":

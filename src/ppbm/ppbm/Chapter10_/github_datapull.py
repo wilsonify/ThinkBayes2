@@ -19,7 +19,7 @@ if __name__ == "__main__":
         for i, _star in enumerate(stars_to_explore):
             payload["q"] = "stars:>=%d" % _star
             r = get(URL, params=payload)
-            soup = BeautifulSoup(r.text)
+            soup = BeautifulSoup(r.text, "html.parser")
             try:
                 h3 = soup.find(class_="sort-bar").find(
                     "h3").text  # hopefully the github search results page plays nicely.
@@ -39,7 +39,7 @@ if __name__ == "__main__":
         for i, _fork in enumerate(stars_to_explore):
             payload["q"] = "forks:>=%d" % _fork
             r = get(URL, params=payload)
-            soup = BeautifulSoup(r.text)
+            soup = BeautifulSoup(r.text, "html.parser")
             try:
                 h3 = soup.find(class_="sort-bar").find(
                     "h3").text  # hopefully the github search results page plays nicely.

@@ -31,7 +31,7 @@ def get_model(c_support, gamma, kernel):
 def run(_config):
     x_array, y_array = datasets.load_breast_cancer(return_X_y=True)
     x_array_train, x_test, y_train, y_test = model_selection.train_test_split(
-        x_array, y_array, test_size=0.2
+        x_array, y_array, test_size=0.2, random_state=0
     )
     clf = get_model(
         _config["C"], _config["gamma"], _config["kernel"]

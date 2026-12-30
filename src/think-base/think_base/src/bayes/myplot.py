@@ -37,7 +37,7 @@ class Brewer(object):
 
     color_iter = None
 
-    colors = [
+    _colors = [
         "#081D58",
         "#253494",
         "#225EA8",
@@ -64,7 +64,7 @@ class Brewer(object):
     @classmethod
     def Colors(cls):
         """Returns the list of colors."""
-        return cls.colors
+        return cls._colors
 
     @classmethod
     def ColorGenerator(cls, n):
@@ -73,8 +73,8 @@ class Brewer(object):
         n: how many colors will be used
         """
         for i in cls.which_colors[n]:
-            yield cls.colors[i]
-        raise StopIteration("Ran out of colors in Brewer.ColorGenerator")
+            yield cls._colors[i]
+        return
 
     @classmethod
     def InitializeIter(cls, num):

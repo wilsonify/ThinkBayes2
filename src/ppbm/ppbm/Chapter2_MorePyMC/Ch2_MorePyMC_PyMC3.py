@@ -393,7 +393,7 @@ if __name__=="__main__":
     # + jupyter={"outputs_hidden": false}
     # Occurrences.mean is equal to n/N.
     print("What is the observed frequency in Group A? %.4f" % np.mean(occurrences))
-    print("Does this equal the true frequency? %s" % (np.mean(occurrences) == p_true))
+    print("Does this equal the true frequency? %s" % (abs(np.mean(occurrences) - p_true) < 1e-9))
     # -
 
     # We combine the observations into the PyMC3 `observed` variable, and run our inference algorithm:

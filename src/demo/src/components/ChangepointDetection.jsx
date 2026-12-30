@@ -70,7 +70,7 @@ const ChangepointDetection = () => {
     // Find most likely changepoint
     const mostLikely = normalizedData.reduce((best, current) => 
       current.probability > best.probability ? current : best
-    );
+    , normalizedData[0]);
     
     // Generate posterior distributions for rates
     const posteriorData = normalizedData.map(cp => {
@@ -105,7 +105,7 @@ const ChangepointDetection = () => {
 
   const handleDataChange = (index, value) => {
     const newData = [...timeSeriesData];
-    newData[index].events = parseInt(value) || 0;
+    newData[index].events = Number.parseInt(value) || 0;
     setTimeSeriesData(newData);
   };
 
@@ -158,7 +158,7 @@ const ChangepointDetection = () => {
           </h3>
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium mb-2">Event Counts Over Time</label>
+              <span className="block text-sm font-medium mb-2">Event Counts Over Time</span>
               <div className="space-y-2 max-h-64 overflow-y-auto">
                 {timeSeriesData.map((point, index) => (
                   <div key={index} className="flex items-center gap-2">
@@ -208,7 +208,7 @@ const ChangepointDetection = () => {
                   max="10"
                   step="0.5"
                   value={priorLambda1}
-                  onChange={(e) => setPriorLambda1(parseFloat(e.target.value))}
+                  onChange={(e) => setPriorLambda1(Number.parseFloat(e.target.value))}
                   className="w-full"
                 />
               </div>
@@ -222,7 +222,7 @@ const ChangepointDetection = () => {
                   max="15"
                   step="0.5"
                   value={priorLambda2}
-                  onChange={(e) => setPriorLambda2(parseFloat(e.target.value))}
+                  onChange={(e) => setPriorLambda2(Number.parseFloat(e.target.value))}
                   className="w-full"
                 />
               </div>

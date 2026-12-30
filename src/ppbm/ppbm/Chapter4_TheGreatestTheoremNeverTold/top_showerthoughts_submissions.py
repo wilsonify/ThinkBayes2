@@ -27,7 +27,7 @@ contents = []
 for sub in top_submissions:
     try:
         ratio = reddit.get_submission(sub.permalink).upvote_ratio
-        ups = int(round((ratio*sub.score)/(2*ratio - 1)) if ratio != 0.5 else round(sub.score/2))
+        ups = int(round((ratio*sub.score)/(2*ratio - 1)) if abs(ratio - 0.5) > 1e-9 else round(sub.score/2))
         upvotes.append(ups)
         downvotes.append(ups - sub.score)
         contents.append(sub.title)

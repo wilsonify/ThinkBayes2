@@ -95,7 +95,7 @@ const CookieProblem = () => {
                   min="0"
                   max="50"
                   value={bowl1Vanilla}
-                  onChange={(e) => setBowl1Vanilla(parseInt(e.target.value))}
+                  onChange={(e) => setBowl1Vanilla(Number.parseInt(e.target.value))}
                   className="w-full h-2 bg-blue-200 rounded-lg appearance-none cursor-pointer"
                 />
               </div>
@@ -109,7 +109,7 @@ const CookieProblem = () => {
                   min="0"
                   max="50"
                   value={bowl1Chocolate}
-                  onChange={(e) => setBowl1Chocolate(parseInt(e.target.value))}
+                  onChange={(e) => setBowl1Chocolate(Number.parseInt(e.target.value))}
                   className="w-full h-2 bg-blue-200 rounded-lg appearance-none cursor-pointer"
                 />
               </div>
@@ -134,7 +134,7 @@ const CookieProblem = () => {
                   min="0"
                   max="50"
                   value={bowl2Vanilla}
-                  onChange={(e) => setBowl2Vanilla(parseInt(e.target.value))}
+                  onChange={(e) => setBowl2Vanilla(Number.parseInt(e.target.value))}
                   className="w-full h-2 bg-green-200 rounded-lg appearance-none cursor-pointer"
                 />
               </div>
@@ -148,7 +148,7 @@ const CookieProblem = () => {
                   min="0"
                   max="50"
                   value={bowl2Chocolate}
-                  onChange={(e) => setBowl2Chocolate(parseInt(e.target.value))}
+                  onChange={(e) => setBowl2Chocolate(Number.parseInt(e.target.value))}
                   className="w-full h-2 bg-green-200 rounded-lg appearance-none cursor-pointer"
                 />
               </div>

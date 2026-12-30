@@ -87,8 +87,8 @@ const Hospital = () => {
         });
         
         gridData.push({
-          alpha: parseFloat(alpha.toFixed(2)),
-          beta: parseFloat(beta.toFixed(2)),
+          alpha: Number.parseFloat(alpha.toFixed(2)),
+          beta: Number.parseFloat(beta.toFixed(2)),
           likelihood: likelihood
         });
       }
@@ -97,7 +97,7 @@ const Hospital = () => {
     // Find best hyperparameters
     const bestHyper = gridData.reduce((best, current) => 
       current.likelihood > best.likelihood ? current : best
-    );
+    , gridData[0]);
 
     // Generate posterior distributions for each hospital
     const posteriorData = hospitalData.map(hospital => {
@@ -107,7 +107,7 @@ const Hospital = () => {
       const distribution = [];
       for (let rate = 0.5; rate <= 5; rate += 0.05) {
         distribution.push({
-          rate: parseFloat(rate.toFixed(2)),
+          rate: Number.parseFloat(rate.toFixed(2)),
           probability: gammaPDF(rate, posteriorAlpha, posteriorBeta)
         });
       }
@@ -132,13 +132,13 @@ const Hospital = () => {
 
   const handleInputChange = (index, field, value) => {
     const newHospitals = [...hospitals];
-    newHospitals[index][field] = parseInt(value) || 0;
+    newHospitals[index][field] = Number.parseInt(value) || 0;
     setHospitals(newHospitals);
   };
 
   const handleHospitalChange = (index, field, value) => {
     const newHospitals = [...hospitals];
-    newHospitals[index][field] = parseInt(value) || 0;
+    newHospitals[index][field] = Number.parseInt(value) || 0;
     setHospitals(newHospitals);
   };
 
@@ -175,7 +175,7 @@ const Hospital = () => {
             Hospital Statistics
           </h2>
             <div>
-              <label className="block text-sm font-medium mb-2">Hospital Data</label>
+              <span className="block text-sm font-medium mb-2">Hospital Data</span>
               <div className="space-y-2 max-h-64 overflow-y-auto">
                 {hospitals.map((hospital, index) => (
                   <div key={index} className="border rounded p-3">
@@ -196,22 +196,24 @@ const Hospital = () => {
                     </div>
                     <div className="grid grid-cols-2 gap-2">
                       <div>
-                        <label className="text-xs text-gray-600">Births</label>
+                        <label htmlFor={`births-${index}`} className="text-xs text-gray-600">Births</label>
                         <input
                           type="number"
                           min="0"
                           max="500"
+                          id={`births-${index}`}
                           value={hospital.births}
                           onChange={(e) => handleHospitalChange(index, 'births', e.target.value)}
                           className="w-full px-2 py-1 border rounded"
                         />
                       </div>
                       <div>
-                        <label className="text-xs text-gray-600">Days</label>
+                        <label htmlFor={`days-${index}`} className="text-xs text-gray-600">Days</label>
                         <input
                           type="number"
                           min="1"
                           max="365"
+                          id={`days-${index}`}
                           value={hospital.days}
                           onChange={(e) => handleHospitalChange(index, 'days', e.target.value)}
                           className="w-full px-2 py-1 border rounded"

@@ -12,7 +12,7 @@
     
     function pdfbeta(x_array,a,b){
         //x is an array
-        _beta = Beta(a,b);
+        var _beta = Beta(a,b);
         function _pdfbeta(x){
             return ( Math.pow(x,a-1)*Math.pow(1-x, b - 1) )/_beta 
         }
@@ -56,7 +56,7 @@
         
     function rbeta_array( arm_counts){
         // to be used with ARMS with uniform prior.
-        samples = []
+        var samples = []
         for (var i=0; i < arm_counts.length/2; i++){
             samples.push( 
                     rbeta(arm_counts[2*i + 1]+1, 1+arm_counts[2*i] - arm_counts[2*i+1] ) 
@@ -300,7 +300,7 @@
     
         
         bars.append("svg:rect")
-            .attr("fill", function(d, ix) {_ix = Math.floor(ix/2); return (ix%2)? fill_colors[_ix]: colors[_ix]; } )   //Alternate colors
+            .attr("fill", function(d, ix) {var _ix = Math.floor(ix/2); return (ix%2)? fill_colors[_ix]: colors[_ix]; } )   //Alternate colors
             .attr("width", function(d,i){ return x_bar(d)*0.5 })
             .attr("height", y_bar.rangeBand());
         

@@ -71,7 +71,7 @@ const BayesTheorem = () => {
               max="1"
               step="0.01"
               value={priorA}
-              onChange={(e) => setPriorA(parseFloat(e.target.value))}
+              onChange={(e) => setPriorA(Number.parseFloat(e.target.value))}
               className="w-full h-2 bg-blue-200 rounded-lg appearance-none cursor-pointer"
             />
             <div className="flex justify-between text-xs text-gray-500 mt-1">
@@ -91,7 +91,7 @@ const BayesTheorem = () => {
               max="1"
               step="0.01"
               value={likelihoodBA}
-              onChange={(e) => setLikelihoodBA(parseFloat(e.target.value))}
+              onChange={(e) => setLikelihoodBA(Number.parseFloat(e.target.value))}
               className="w-full h-2 bg-purple-200 rounded-lg appearance-none cursor-pointer"
             />
             <div className="flex justify-between text-xs text-gray-500 mt-1">
@@ -111,7 +111,7 @@ const BayesTheorem = () => {
               max="1"
               step="0.01"
               value={likelihoodNotA}
-              onChange={(e) => setLikelihoodNotA(parseFloat(e.target.value))}
+              onChange={(e) => setLikelihoodNotA(Number.parseFloat(e.target.value))}
               className="w-full h-2 bg-purple-200 rounded-lg appearance-none cursor-pointer"
             />
             <div className="flex justify-between text-xs text-gray-500 mt-1">

@@ -32,7 +32,7 @@ class Monty(Pmf):
         self.normalize()
 
     @staticmethod
-    def Likelihood(data, hypo):
+    def LikelihoodOf(data, hypo):
         """Compute the likelihood of the data under the hypothesis.
 
         hypo: string name of the door where the prize is

@@ -177,13 +177,13 @@ def main():
 
     # Create priors
     slope_qs = np.linspace(-0.5, 1.5, 51)
-    prior_slope = make_uniform(slope_qs, "Slope")
+    prior_slope = make_uniform(slope_qs)
 
     intercept_qs = np.linspace(54, 75, 41)
-    prior_intercept = make_uniform(intercept_qs, "Intercept")
+    prior_intercept = make_uniform(intercept_qs)
 
     sigma_qs = np.linspace(20, 35, 31)
-    prior_sigma = make_uniform(sigma_qs, "Sigma")
+    prior_sigma = make_uniform(sigma_qs)
 
     prior = make_joint3(prior_slope, prior_intercept, prior_sigma)
     print(f"prior = {prior}")

@@ -65,10 +65,10 @@ const HockeyGoals = () => {
       const likelihood = poissonLikelihood(goalsObserved, mu);
       
       data.push({
-        mu: parseFloat(mu.toFixed(2)),
-        prior: parseFloat(prior.toFixed(4)),
-        posterior: parseFloat(posterior.toFixed(4)),
-        likelihood: parseFloat(likelihood.toFixed(4))
+        mu: Number.parseFloat(mu.toFixed(2)),
+        prior: Number.parseFloat(prior.toFixed(4)),
+        posterior: Number.parseFloat(posterior.toFixed(4)),
+        likelihood: Number.parseFloat(likelihood.toFixed(4))
       });
     }
     
@@ -82,7 +82,7 @@ const HockeyGoals = () => {
 
   const handleGoalsChange = (index, value) => {
     const newGoals = [...goalsObserved];
-    newGoals[index] = parseInt(value) || 0;
+    newGoals[index] = Number.parseInt(value) || 0;
     setGoalsObserved(newGoals);
   };
 
@@ -116,7 +116,7 @@ const HockeyGoals = () => {
           </h2>
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium mb-2">Goals Scored per Game</label>
+              <span className="block text-sm font-medium mb-2">Goals Scored per Game</span>
               <div className="space-y-2 max-h-48 overflow-y-auto">
                 {goalsObserved.map((goals, index) => (
                   <div key={index} className="flex items-center gap-2">
@@ -157,7 +157,7 @@ const HockeyGoals = () => {
                 max="10"
                 step="0.1"
                 value={alpha}
-                onChange={(e) => setAlpha(parseFloat(e.target.value))}
+                onChange={(e) => setAlpha(Number.parseFloat(e.target.value))}
                 className="w-full"
               />
             </div>
@@ -172,7 +172,7 @@ const HockeyGoals = () => {
                 max="10"
                 step="0.1"
                 value={beta}
-                onChange={(e) => setBeta(parseFloat(e.target.value))}
+                onChange={(e) => setBeta(Number.parseFloat(e.target.value))}
                 className="w-full"
               />
             </div>

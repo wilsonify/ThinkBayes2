@@ -27,7 +27,7 @@ except ImportError:
 
 
 def _request(symbol, stat):
-    url = 'http://finance.yahoo.com/d/quotes.csv?s=%s&f=%s' % (symbol, stat)
+    url = 'https://finance.yahoo.com/d/quotes.csv?s=%s&f=%s' % (symbol, stat)
     req = Request(url)
     resp = urlopen(req)
     return str(resp.read().decode('utf-8').strip())
@@ -162,7 +162,7 @@ def get_historical_prices(symbol, start_date, end_date):
         'g': 'd',
         'ignore': '.csv',
     })
-    url = 'http://ichart.yahoo.com/table.csv?%s' % params
+    url = 'https://ichart.yahoo.com/table.csv?%s' % params
     req = Request(url)
     resp = urlopen(req)
     content = str(resp.read().decode('utf-8').strip())

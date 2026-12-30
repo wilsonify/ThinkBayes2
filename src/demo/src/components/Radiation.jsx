@@ -57,8 +57,8 @@ const Radiation = () => {
         }
         
         posteriorData.push({
-          sourceRate: parseFloat(source.toFixed(2)),
-          efficiency: parseFloat(efficiency.toFixed(3)),
+          sourceRate: Number.parseFloat(source.toFixed(2)),
+          efficiency: Number.parseFloat(efficiency.toFixed(3)),
           likelihood: likelihood
         });
       });
@@ -126,7 +126,7 @@ const Radiation = () => {
 
   const handleDataChange = (index, value) => {
     const newData = [...sensorData];
-    newData[index].counts = parseInt(value) || 0;
+    newData[index].counts = Number.parseInt(value) || 0;
     setSensorData(newData);
   };
 
@@ -179,7 +179,7 @@ const Radiation = () => {
           </h3>
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium mb-2">Radiation Counts per Second</label>
+              <span className="block text-sm font-medium mb-2">Radiation Counts per Second</span>
               <div className="space-y-2 max-h-64 overflow-y-auto">
                 {sensorData.map((reading, index) => (
                   <div key={index} className="flex items-center gap-2">
@@ -229,7 +229,7 @@ const Radiation = () => {
                   max="10"
                   step="0.5"
                   value={backgroundRate}
-                  onChange={(e) => setBackgroundRate(parseFloat(e.target.value))}
+                  onChange={(e) => setBackgroundRate(Number.parseFloat(e.target.value))}
                   className="w-full"
                 />
               </div>

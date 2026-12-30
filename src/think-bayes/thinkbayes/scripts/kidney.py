@@ -205,7 +205,7 @@ def rdt_generator(cdf, rho):
     cdf: Cdf object
     rho: coefficient of correlation
     """
-    if rho == 0.0:
+    if rho == 0:
         return uncorrelated_generator(cdf)
     else:
         return correlated_generator(cdf, rho)

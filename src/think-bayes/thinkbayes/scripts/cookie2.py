@@ -36,7 +36,7 @@ class Cookie(Pmf):
         "Bowl2": dict(vanilla=0.5, chocolate=0.5),
     }
 
-    def Likelihood(self, data, hypo):
+    def LikelihoodOf(self, data, hypo):
         """The likelihood of the data under the hypothesis.
 
         data: string cookie type

@@ -120,10 +120,11 @@ const PMFDemo = () => {
         
         <div className="grid md:grid-cols-3 gap-6 mb-8">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="distribution-type" className="block text-sm font-medium text-gray-700 mb-2">
               Distribution Type
             </label>
             <select
+              id="distribution-type"
               value={distribution}
               onChange={(e) => setDistribution(e.target.value)}
               className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
@@ -145,7 +146,7 @@ const PMFDemo = () => {
                   min="1"
                   max="20"
                   value={n}
-                  onChange={(e) => setN(parseInt(e.target.value))}
+                  onChange={(e) => setN(Number.parseInt(e.target.value))}
                   className="w-full h-2 bg-indigo-200 rounded-lg appearance-none cursor-pointer"
                 />
               </div>
@@ -160,7 +161,7 @@ const PMFDemo = () => {
                   max="1"
                   step="0.05"
                   value={p}
-                  onChange={(e) => setP(parseFloat(e.target.value))}
+                  onChange={(e) => setP(Number.parseFloat(e.target.value))}
                   className="w-full h-2 bg-indigo-200 rounded-lg appearance-none cursor-pointer"
                 />
               </div>
@@ -178,7 +179,7 @@ const PMFDemo = () => {
                 max="10"
                 step="0.5"
                 value={lambda}
-                onChange={(e) => setLambda(parseFloat(e.target.value))}
+                onChange={(e) => setLambda(Number.parseFloat(e.target.value))}
                 className="w-full h-2 bg-indigo-200 rounded-lg appearance-none cursor-pointer"
               />
             </div>

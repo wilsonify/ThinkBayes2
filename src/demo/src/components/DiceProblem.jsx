@@ -23,7 +23,7 @@ const DiceProblem = () => {
   });
 
   const rollDice = () => {
-    const newRoll = Math.floor(Math.random() * parseInt(diceType)) + 1;
+    const newRoll = Math.floor(Math.random() * Number.parseInt(diceType)) + 1;
     setObservedRoll(newRoll);
     updateBeliefs(newRoll);
   };
@@ -70,7 +70,7 @@ const DiceProblem = () => {
   const getMostLikely = () => {
     return Object.entries(hypotheses).reduce((a, b) => 
       hypotheses[a[0]] > hypotheses[b[0]] ? a : b
-    )[0];
+    , Object.entries(hypotheses)[0])[0];
   };
 
   return (
@@ -107,10 +107,11 @@ const DiceProblem = () => {
             <h4 className="text-lg font-semibold text-purple-800 mb-4">Setup</h4>
             
             <div className="mb-6">
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label htmlFor="dice-type" className="block text-sm font-medium text-gray-700 mb-2">
                 Secret Die Type (for simulation):
               </label>
               <select
+                id="dice-type"
                 value={diceType}
                 onChange={(e) => setDiceType(e.target.value)}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"

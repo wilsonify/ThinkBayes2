@@ -141,7 +141,7 @@ class _DictWrapper(object):
         self.d = {}
 
         # flag whether the distribution is under a log transform
-        self.log = False
+        self._log = False
 
         if values is None:
             return
@@ -238,9 +238,9 @@ class _DictWrapper(object):
 
         Normalizes so that the largest logprob is 0.
         """
-        if self.log:
+        if self._log:
             raise ValueError("Pmf/Hist already under a log transform")
-        self.log = True
+        self._log = True
 
         if m is None:
             m = self.MaxLike()
@@ -258,9 +258,9 @@ class _DictWrapper(object):
 
         If m is None, normalizes so that the largest prob is 1.
         """
-        if not self.log:
+        if not self._log:
             raise ValueError("Pmf/Hist not under a log transform")
-        self.log = False
+        self._log = False
 
         if m is None:
             m = self.MaxLike()
@@ -502,11 +502,11 @@ class Pmf(_DictWrapper):
 
         Returns: the total probability before normalizing
         """
-        if self.log:
+        if self._log:
             raise ValueError("Pmf is under a log transform")
 
         total = self.Total()
-        if total == 0.0:
+        if total == 0:
             logging.warning("Normalize: total probability is zero.")
             raise ValueError("total probability is zero.")
 

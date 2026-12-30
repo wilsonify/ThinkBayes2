@@ -137,8 +137,8 @@ const SurvivalAnalysis = () => {
         }
         
         weibullPosterior.push({
-          shape: parseFloat(shape.toFixed(2)),
-          scale: parseFloat(scale.toFixed(2)),
+          shape: Number.parseFloat(shape.toFixed(2)),
+          scale: Number.parseFloat(scale.toFixed(2)),
           likelihood: likelihood
         });
       });
@@ -147,14 +147,14 @@ const SurvivalAnalysis = () => {
     // Generate smooth survival curves
     const smoothTimePoints = Array.from({length: 100}, (_, i) => i * 0.1);
     const weibullCurve = smoothTimePoints.map(time => ({
-      time: parseFloat(time.toFixed(2)),
+      time: Number.parseFloat(time.toFixed(2)),
       survival: weibullSurvival(time, bestWeibull.shape, bestWeibull.scale),
       kaplanMeier: kaplanMeierData.find(km => km.time === time)?.survival || null
     }));
 
     // Calculate hazard function
     const hazardFunction = smoothTimePoints.map(time => ({
-      time: parseFloat(time.toFixed(2)),
+      time: Number.parseFloat(time.toFixed(2)),
       hazard: weibullHazard(time, bestWeibull.shape, bestWeibull.scale)
     }));
 
@@ -169,7 +169,7 @@ const SurvivalAnalysis = () => {
 
   const handleDataChange = (index, field, value) => {
     const newData = [...survivalData];
-    newData[index][field] = parseInt(value) || 0;
+    newData[index][field] = Number.parseInt(value) || 0;
     setSurvivalData(newData);
   };
 
@@ -229,7 +229,7 @@ const SurvivalAnalysis = () => {
           </h3>
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium mb-2">Time-to-Event Data</label>
+              <span className="block text-sm font-medium mb-2">Time-to-Event Data</span>
               <div className="space-y-2 max-h-64 overflow-y-auto">
                 {survivalData.map((point, index) => (
                   <div key={index} className="border rounded p-3">
@@ -245,30 +245,33 @@ const SurvivalAnalysis = () => {
                     </div>
                     <div className="grid grid-cols-3 gap-2 text-xs">
                       <div>
-                        <label className="text-gray-600">At Risk</label>
+                        <label htmlFor={`at-risk-${index}`} className="text-gray-600">At Risk</label>
                         <input
                           type="number"
                           min="0"
+                          id={`at-risk-${index}`}
                           value={point.atRisk}
                           onChange={(e) => handleDataChange(index, 'atRisk', e.target.value)}
                           className="w-full px-2 py-1 border rounded"
                         />
                       </div>
                       <div>
-                        <label className="text-gray-600">Events</label>
+                        <label htmlFor={`events-${index}`} className="text-gray-600">Events</label>
                         <input
                           type="number"
                           min="0"
+                          id={`events-${index}`}
                           value={point.events}
                           onChange={(e) => handleDataChange(index, 'events', e.target.value)}
                           className="w-full px-2 py-1 border rounded"
                         />
                       </div>
                       <div>
-                        <label className="text-gray-600">Censored</label>
+                        <label htmlFor={`censored-${index}`} className="text-gray-600">Censored</label>
                         <input
                           type="number"
                           min="0"
+                          id={`censored-${index}`}
                           value={point.censored}
                           onChange={(e) => handleDataChange(index, 'censored', e.target.value)}
                           className="w-full px-2 py-1 border rounded"
@@ -304,7 +307,7 @@ const SurvivalAnalysis = () => {
                 max="5"
                 step="0.1"
                 value={priorAlpha}
-                onChange={(e) => setPriorAlpha(parseFloat(e.target.value))}
+                onChange={(e) => setPriorAlpha(Number.parseFloat(e.target.value))}
                 className="w-full"
               />
             </div>

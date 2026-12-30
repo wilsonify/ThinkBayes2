@@ -22,13 +22,17 @@ class TestRunCmd:
     
     def test_import(self):
         """Test that run_cmd can be imported."""
-        assert run_cmd is not None
-        assert hasattr(run_cmd, 'main')
+        if not (run_cmd is not None):
+            pytest.fail("assertion failed: run_cmd is not None")
+        if not (hasattr(run_cmd, 'main')):
+            pytest.fail("assertion failed: hasattr(run_cmd, 'main')")
         
     def test_main_function_exists(self):
         """Test that main function exists."""
-        assert hasattr(run_cmd, 'main')
-        assert callable(run_cmd.main)
+        if not (hasattr(run_cmd, 'main')):
+            pytest.fail("assertion failed: hasattr(run_cmd, 'main')")
+        if not (callable(run_cmd.main)):
+            pytest.fail("assertion failed: callable(run_cmd.main)")
         
     def test_help_argument(self):
         """Test that help argument works."""
@@ -37,7 +41,8 @@ class TestRunCmd:
                 run_cmd.main()
             except SystemExit as e:
                 # Help should cause SystemExit with code 0
-                assert e.code == 0
+                if not (e.code == 0):
+                    pytest.fail("assertion failed: e.code == 0")
             except Exception as e:
                 pytest.fail(f"Help argument failed: {e}")
                 
@@ -48,7 +53,8 @@ class TestRunCmd:
                 run_cmd.main()
             except SystemExit as e:
                 # Invalid args should cause SystemExit with non-zero code
-                assert e.code != 0
+                if not (e.code != 0):
+                    pytest.fail("assertion failed: e.code != 0")
             except Exception as e:
                 # Should handle gracefully
                 pass
@@ -72,7 +78,8 @@ class TestRunCmd:
                 run_cmd.main()
             except SystemExit as e:
                 # Version should cause SystemExit with code 0
-                assert e.code == 0
+                if not (e.code == 0):
+                    pytest.fail("assertion failed: e.code == 0")
             except Exception as e:
                 # Version might not be implemented
                 pass
@@ -91,7 +98,8 @@ class TestCLIIntegration:
                 result = subprocess.run([sys.executable, script_path, '--help'], 
                                       capture_output=True, text=True, timeout=10)
                 # Should not crash (exit code 0 or non-zero is acceptable)
-                assert result.returncode >= 0
+                if not (result.returncode >= 0):
+                    pytest.fail("assertion failed: result.returncode >= 0")
             except subprocess.TimeoutExpired:
                 pytest.skip("CLI script timed out")
             except Exception as e:
@@ -111,7 +119,8 @@ class TestCLIIntegration:
             if spec is not None:
                 module = importlib.util.module_from_spec(spec)
                 spec.loader.exec_module(module)
-                assert module is not None
+                if not (module is not None):
+                    pytest.fail("assertion failed: module is not None")
         except Exception as e:
             pytest.skip(f"Could not load CLI module: {e}")
 

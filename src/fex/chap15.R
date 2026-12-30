@@ -7,7 +7,7 @@ lik <- function(param,y,model)
     alpha=param[1]
     init.lev=param[2]
 
-    if(alpha<=0 | alpha>1)
+    if(alpha<=0 || alpha>1)
     return(1e11) #Return huge number
 
     # Compute error series

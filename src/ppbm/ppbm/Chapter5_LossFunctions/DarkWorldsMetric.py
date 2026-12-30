@@ -77,7 +77,7 @@ def calc_delta_r(x_predicted,y_predicted,x_true,y_true):
                                                         #are for each configuration
         count=count+1
 
-    config = np.where(distances == min(distances))[0][0] #The configuration used is the one
+    config = np.nonzero(distances == min(distances))[0][0] #The configuration used is the one
                                                          #which has the smallest distance
     radial_distance.append(distances_perm[config,0::]) #Find the tuple of distances that
                                                        #correspond to this smallest distance

@@ -103,7 +103,7 @@ const Introduction = () => {
         
         <div className="flex flex-wrap gap-4">
           <a 
-            href="http://allendowney.github.io/ThinkBayes2" 
+            href="https://allendowney.github.io/ThinkBayes2" 
             target="_blank" 
             rel="noopener noreferrer"
             className="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium"

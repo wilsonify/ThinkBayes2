@@ -69,7 +69,7 @@ const TyposEstimation = () => {
     // Find MAP estimate
     const mapEstimate = normalizedPosterior.reduce((best, current) => 
       current.normalizedPosterior > best.normalizedPosterior ? current : best
-    );
+    , normalizedPosterior[0]);
     
     // Calculate credible interval
     const sortedPosterior = [...normalizedPosterior].sort((a, b) => a.normalizedPosterior - b.normalizedPosterior);
@@ -157,7 +157,7 @@ const TyposEstimation = () => {
                   min="0"
                   max="10"
                   value={observer1Typos}
-                  onChange={(e) => setObserver1Typos(parseInt(e.target.value))}
+                  onChange={(e) => setObserver1Typos(Number.parseInt(e.target.value))}
                   className="w-full"
                 />
               </div>
@@ -171,7 +171,7 @@ const TyposEstimation = () => {
                   min="0"
                   max="10"
                   value={observer2Typos}
-                  onChange={(e) => setObserver2Typos(parseInt(e.target.value))}
+                  onChange={(e) => setObserver2Typos(Number.parseInt(e.target.value))}
                   className="w-full"
                 />
               </div>
@@ -185,7 +185,7 @@ const TyposEstimation = () => {
                   min="0"
                   max={Math.min(observer1Typos, observer2Typos)}
                   value={sharedTypos}
-                  onChange={(e) => setSharedTypos(parseInt(e.target.value))}
+                  onChange={(e) => setSharedTypos(Number.parseInt(e.target.value))}
                   className="w-full"
                 />
               </div>
@@ -200,7 +200,7 @@ const TyposEstimation = () => {
                   max="500"
                   step="10"
                   value={totalPages}
-                  onChange={(e) => setTotalPages(parseInt(e.target.value))}
+                  onChange={(e) => setTotalPages(Number.parseInt(e.target.value))}
                   className="w-full"
                 />
               </div>
