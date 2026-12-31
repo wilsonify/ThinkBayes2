@@ -209,3 +209,10 @@ vite.config.ts.timestamp-*
 .vite/
 
 *.pdf
+# Generated docs and notebook output
+_site/
+docs/_site/
+docs/.jekyll-cache/
+docs/.jekyll-metadata
+/notebooks/examples/*.html
+/ThinkBayes2Notebooks.zip

@@ -1,8 +1,11 @@
 PROJECT_NAME = ThinkBayes2
 PYTHON_VERSION = 3.13
 PYTHON_INTERPRETER = uv run python
+JEKYLL ?= jekyll
+DOCS_DIR = docs
+SITE_DIR = _site
 
-all: clean test
+all: clean check build
 
 create_environment:
 	uv venv --python $(PYTHON_VERSION)
@@ -19,9 +22,12 @@ clean:
 	find . -type d -name "*.egg-info" -exec rm -rf {} +
 	rm -rf build/
 	rm -rf dist/
+	rm -rf $(SITE_DIR) $(DOCS_DIR)/_site $(DOCS_DIR)/.jekyll-cache $(DOCS_DIR)/.jekyll-metadata
 
 test:
 	uv run pytest tests
+
+check: test
 
 install-dev:
 	uv pip install -e .[dev]
@@ -40,4 +46,7 @@ format:
 build:
 	uv build
 
-.PHONY: all create_environment requirements clean test install-dev install-all lint format build
+docs:
+	$(JEKYLL) build --source $(DOCS_DIR) --destination $(SITE_DIR)
+
+.PHONY: all create_environment requirements clean test check install-dev install-all lint format build docs
