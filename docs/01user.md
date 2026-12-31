@@ -60,8 +60,8 @@ The book's examples and notebooks are available through multiple channels:
 git clone https://github.com/AllenDowney/ThinkBayes2.git
 cd ThinkBayes2
 
-# Or download only the notebooks
-# Visit: https://github.com/AllenDowney/ThinkBayes2/raw/master/ThinkBayes2Notebooks.zip
+# Or browse the notebooks
+# Visit: https://github.com/wilsonify/ThinkBayes2/tree/develop/notebooks
 ```
 
 ### Verification and Testing
