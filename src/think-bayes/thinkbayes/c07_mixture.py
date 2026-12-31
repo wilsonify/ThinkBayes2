@@ -25,8 +25,7 @@ class Hockey(Suite):
         hypo: goal scoring rate in goals per game
         data: goals scored in one game
         """
-        pmf = MakePoissonPmf(lam=hypo, qs=data)
-        return pmf.MaximumLikelihood
+        return EvalPoissonPmf(data, hypo)
 
 
 def MakeGoalPmf(suite, high=10):

@@ -25,7 +25,9 @@ clean:
 	rm -rf $(SITE_DIR) $(DOCS_DIR)/_site $(DOCS_DIR)/.jekyll-cache $(DOCS_DIR)/.jekyll-metadata
 
 test:
-	uv run pytest tests
+	uv sync --extra all
+	uv pip install -e src/think-bayes -e src/think-plot
+	uv run --no-sync pytest tests
 
 check: test
 

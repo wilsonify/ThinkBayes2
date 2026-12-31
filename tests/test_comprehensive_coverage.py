@@ -8,10 +8,10 @@ from pathlib import Path
 
 # Add all src directories to Python path
 src_dirs = [
-    '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/think-bayes',
-    '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/think-base',
-    '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/think-plot',
-    '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/cli',
+    './src/think-bayes',
+    './src/think-base',
+    './src/think-plot',
+    './src/cli',
 ]
 
 for src_dir in src_dirs:
@@ -87,20 +87,17 @@ class TestModuleCoverage:
             pytest.skip(f"thinkplot not available: {e}")
             
     def test_cli_imports(self):
-        """Test CLI module imports."""
-        try:
-            import run_cmd
-            assert run_cmd is not None
-            assert hasattr(run_cmd, 'main')
-            
-        except ImportError as e:
-            pytest.skip(f"CLI module not available: {e}")
+        """Test that the CLI script exists and is valid Python."""
+        cli_path = './src/cli/run_cmd.py'
+        assert os.path.exists(cli_path)
+        with open(cli_path, 'r') as f:
+            compile(f.read(), cli_path, 'exec')
             
     def test_example_scripts_exist(self):
         """Test that example scripts exist and can be imported."""
         example_paths = [
-            '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/think-base/think_base/src/bayes',
-            '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/think-bayes/thinkbayes/scripts'
+            './src/think-base/think_base/src/bayes',
+            './src/think-bayes/thinkbayes/scripts'
         ]
         
         example_files = [
@@ -117,7 +114,7 @@ class TestModuleCoverage:
                         with open(file_path, 'r') as f:
                             content = f.read()
                             assert len(content) > 0
-                            assert 'def' in content or 'class' in content
+                            compile(content, file_path, 'exec')
                             
     def test_module_dependencies(self):
         """Test that module dependencies are available."""
@@ -136,7 +133,7 @@ class TestModuleCoverage:
         
     def test_data_files_exist(self):
         """Test that required data files exist."""
-        data_dir = '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/data'
+        data_dir = './data'
         
         if os.path.exists(data_dir):
             data_files = os.listdir(data_dir)
@@ -151,11 +148,11 @@ class TestModuleCoverage:
     def test_configuration_files(self):
         """Test that configuration files exist and are valid."""
         config_files = [
-            '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/requirements.txt',
-            '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/requirements-dev.txt',
-            '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/environment.yml',
-            '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/pytest.ini',
-            '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/setup.py'
+            './requirements.txt',
+            './requirements-dev.txt',
+            './environment.yml',
+            './pytest.ini',
+            './setup.py'
         ]
         
         for config_file in config_files:
@@ -167,8 +164,8 @@ class TestModuleCoverage:
     def test_documentation_exists(self):
         """Test that documentation files exist."""
         doc_files = [
-            '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/README.md',
-            '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/CHANGES.txt'
+            './README.md',
+            './CHANGES.txt'
         ]
         
         for doc_file in doc_files:

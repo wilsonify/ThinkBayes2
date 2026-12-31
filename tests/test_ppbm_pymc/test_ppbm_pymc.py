@@ -6,7 +6,7 @@ import os
 
 def test_ppbm_pymc_structure():
     """Test PPBM-PyMC module structure."""
-    ppbm_pymc_path = '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/ppbm-pymc'
+    ppbm_pymc_path = './src/ppbm-pymc'
     assert os.path.exists(ppbm_pymc_path)
     
     # Check that main module directory exists
@@ -23,7 +23,7 @@ def test_ppbm_pymc_structure():
 
 def test_ppbm_pymc_modules():
     """Test that PPBM-PyMC modules can be imported."""
-    module_path = '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/ppbm-pymc/ppbm_pymc'
+    module_path = './src/ppbm-pymc/ppbm_pymc'
     
     # Check for specific example files
     expected_files = [
@@ -49,7 +49,7 @@ def test_ppbm_pymc_file_syntax():
     """Test that PPBM-PyMC files have valid Python syntax."""
     import ast
     
-    module_path = '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/ppbm-pymc/ppbm_pymc'
+    module_path = './src/ppbm-pymc/ppbm_pymc'
     
     for filename in os.listdir(module_path):
         if filename.endswith('.py'):

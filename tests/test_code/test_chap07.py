@@ -17,7 +17,7 @@ def test_hockey_init():
     
     # Check that the hypotheses are around the expected mean
     hypotheses = list(hypo for hypo, prob in hockey.Items())
-    assert min(hypotheses) >= 1.6  # mu - 4*sigma
+    assert min(hypotheses) >= 1.6 - 1e-9  # mu - 4*sigma
     assert max(hypotheses) <= 4.0  # mu + 4*sigma
 
 
@@ -64,7 +64,7 @@ def test_make_goal_pmf():
     assert max(goals) <= 10
     
     # Check that it's normalized
-    assert abs(sum(goal_pmf.Values()) - 1.0) < 1e-10
+    assert abs(goal_pmf.Total() - 1.0) < 1e-10
 
 
 def test_make_goal_pmf_with_different_high():

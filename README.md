@@ -83,6 +83,8 @@ make format
 make test
 ```
 
+The test suite excludes four legacy generated test files (`test_think_bayes_core.py`, `test_think_bayes_core_fixed.py`, `test_think_bayes_chapters.py`, `test_think_base_comprehensive.py`) because they assert an older API that no longer exists; they remain in the repo for reference.
+
 
 ## Interactive Web Demo
 

@@ -7,14 +7,14 @@ import os
 from unittest.mock import patch, MagicMock
 
 # Add the src directory to Python path
-sys.path.insert(0, '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src')
+sys.path.insert(0, './src')
 
 try:
     from cli import run_cmd
 except AssertionError as e:
-    pytest.skip(f"CLI module requires specific arguments: {e}")
+    pytest.skip(f"CLI module requires specific arguments: {e}", allow_module_level=True)
 except ImportError as e:
-    pytest.skip(f"CLI module not available: {e}")
+    pytest.skip(f"CLI module not available: {e}", allow_module_level=True)
 
 
 class TestRunCmd:
@@ -90,7 +90,7 @@ class TestCLIIntegration:
     
     def test_cli_script_execution(self):
         """Test that CLI script can be executed."""
-        script_path = '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/cli/run_cmd.py'
+        script_path = './src/cli/run_cmd.py'
         
         if os.path.exists(script_path):
             try:
@@ -114,7 +114,7 @@ class TestCLIIntegration:
             import importlib.util
             spec = importlib.util.spec_from_file_location(
                 "run_cmd", 
-                "/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/cli/run_cmd.py"
+                "./src/cli/run_cmd.py"
             )
             if spec is not None:
                 module = importlib.util.module_from_spec(spec)

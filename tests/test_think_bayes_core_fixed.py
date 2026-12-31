@@ -8,7 +8,7 @@ from collections import Counter
 # Add the src directory to Python path
 import sys
 import os
-sys.path.insert(0, '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/think-bayes')
+sys.path.insert(0, './src/think-bayes')
 
 try:
     import thinkbayes

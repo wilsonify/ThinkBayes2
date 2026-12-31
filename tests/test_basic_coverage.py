@@ -6,9 +6,9 @@ import os
 
 # Add all src directories to Python path
 src_dirs = [
-    '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/think-bayes',
-    '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/think-base',
-    '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/think-plot',
+    './src/think-bayes',
+    './src/think-base',
+    './src/think-plot',
 ]
 
 for src_dir in src_dirs:
@@ -74,7 +74,7 @@ class TestBasicImports:
 class TestBasicFunctionality:
     """Test basic functionality of imported modules."""
     
-    @pytest.mark.skipif(sys.path.count('/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/think-bayes') == 0, 
+    @pytest.mark.skipif(sys.path.count('./src/think-bayes') == 0, 
                        reason="think-bayes not in path")
     def test_think_bayes_basic_functionality(self):
         """Test basic thinkbayes functionality."""
@@ -106,7 +106,7 @@ class TestBasicFunctionality:
         except Exception as e:
             pytest.fail(f"thinkbayes basic functionality failed: {e}")
             
-    @pytest.mark.skipif(sys.path.count('/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/think-base') == 0, 
+    @pytest.mark.skipif(sys.path.count('./src/think-base') == 0, 
                        reason="think-base not in path")
     def test_think_base_basic_functionality(self):
         """Test basic think-base functionality."""
@@ -147,7 +147,7 @@ class TestBasicFunctionality:
         except Exception as e:
             pytest.fail(f"think-base basic functionality failed: {e}")
             
-    @pytest.mark.skipif(sys.path.count('/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/think-plot') == 0, 
+    @pytest.mark.skipif(sys.path.count('./src/think-plot') == 0, 
                        reason="think-plot not in path")
     def test_think_plot_basic_functionality(self):
         """Test basic thinkplot functionality."""
@@ -177,9 +177,9 @@ class TestFileExistence:
     def test_source_files_exist(self):
         """Test that source files exist."""
         important_files = [
-            '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/think-bayes/thinkbayes/__init__.py',
-            '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/think-base/think_base/src/bayes/thinkbayes.py',
-            '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/think-plot/thinkplot/thinkplot.py',
+            './src/think-bayes/thinkbayes/__init__.py',
+            './src/think-base/think_base/src/bayes/thinkbayes.py',
+            './src/think-plot/thinkplot/thinkplot.py',
         ]
         
         for file_path in important_files:
@@ -196,8 +196,8 @@ class TestFileExistence:
     def test_example_files_exist(self):
         """Test that example files exist."""
         example_dirs = [
-            '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/think-base/think_base/src/bayes',
-            '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/think-bayes/thinkbayes/scripts'
+            './src/think-base/think_base/src/bayes',
+            './src/think-bayes/thinkbayes/scripts'
         ]
         
         example_files = ['cookie.py', 'dice.py', 'monty.py', 'euro.py']

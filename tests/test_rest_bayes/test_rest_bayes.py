@@ -7,7 +7,7 @@ import ast
 
 def test_rest_bayes_structure():
     """Test rest-bayes module structure."""
-    rest_bayes_path = '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/rest-bayes'
+    rest_bayes_path = './src/rest-bayes'
     assert os.path.exists(rest_bayes_path)
     
     # Check that main module directory exists
@@ -24,7 +24,7 @@ def test_rest_bayes_structure():
 
 def test_rest_bayes_main_files():
     """Test that main rest-bayes files exist and are readable."""
-    module_path = '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/rest-bayes/rest_bayes'
+    module_path = './src/rest-bayes/rest_bayes'
     
     # Check for key files
     key_files = [
@@ -51,7 +51,7 @@ def test_rest_bayes_main_files():
 
 def test_rest_bayes_file_syntax():
     """Test that rest-bayes files have valid Python syntax."""
-    module_path = '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/rest-bayes/rest_bayes'
+    module_path = './src/rest-bayes/rest_bayes'
     
     for filename in os.listdir(module_path):
         if filename.endswith('.py'):
@@ -68,7 +68,7 @@ def test_rest_bayes_file_syntax():
 def test_rest_bayes_imports():
     """Test that rest-bayes modules can be imported."""
     import sys
-    sys.path.insert(0, '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/rest-bayes')
+    sys.path.insert(0, './src/rest-bayes')
     
     try:
         import rest_bayes

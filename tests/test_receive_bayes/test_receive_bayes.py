@@ -7,7 +7,7 @@ import ast
 
 def test_receive_bayes_structure():
     """Test receive-bayes module structure."""
-    receive_bayes_path = '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/receive-bayes'
+    receive_bayes_path = './src/receive-bayes'
     assert os.path.exists(receive_bayes_path)
     
     # Check that main module directory exists
@@ -24,7 +24,7 @@ def test_receive_bayes_structure():
 
 def test_receive_bayes_main_files():
     """Test that main receive-bayes files exist and are readable."""
-    module_path = '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/receive-bayes/receive_bayes'
+    module_path = './src/receive-bayes/receive_bayes'
     
     # Check for key files
     key_files = [
@@ -56,7 +56,7 @@ def test_receive_bayes_main_files():
 
 def test_receive_bayes_file_syntax():
     """Test that receive-bayes files have valid Python syntax."""
-    module_path = '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/receive-bayes/receive_bayes'
+    module_path = './src/receive-bayes/receive_bayes'
     
     for filename in os.listdir(module_path):
         if filename.endswith('.py'):
@@ -73,7 +73,7 @@ def test_receive_bayes_file_syntax():
 def test_receive_bayes_imports():
     """Test that receive-bayes modules can be imported."""
     import sys
-    sys.path.insert(0, '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/receive-bayes')
+    sys.path.insert(0, './src/receive-bayes')
     
     try:
         import receive_bayes

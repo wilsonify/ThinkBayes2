@@ -14,7 +14,7 @@ def test_run_cmd_basic_functionality():
         # Now import the module
         import importlib.util
         spec = importlib.util.spec_from_file_location(
-            "run_cmd", "/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/cli/run_cmd.py"
+            "run_cmd", "./src/cli/run_cmd.py"
         )
         run_cmd = importlib.util.module_from_spec(spec)
         
@@ -45,7 +45,7 @@ def test_run_cmd_argument_validation():
     with pytest.raises(AssertionError, match="usage: python run_cmd.py"):
         import importlib.util
         spec = importlib.util.spec_from_file_location(
-            "run_cmd", "/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/cli/run_cmd.py"
+            "run_cmd", "./src/cli/run_cmd.py"
         )
         run_cmd = importlib.util.module_from_spec(spec)
         
@@ -56,7 +56,7 @@ def test_run_cmd_argument_validation():
 
 def test_cli_module_exists():
     """Test that the CLI module file exists and is readable."""
-    cli_path = "/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/cli/run_cmd.py"
+    cli_path = "./src/cli/run_cmd.py"
     assert os.path.exists(cli_path)
     
     with open(cli_path, 'r') as f:

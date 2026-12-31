@@ -11,7 +11,7 @@ matplotlib.use('Agg')  # Use non-interactive backend for testing
 
 # Add the src directory to Python path
 import sys
-sys.path.insert(0, '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/think-plot')
+sys.path.insert(0, './src/think-plot')
 
 try:
     import thinkplot
@@ -80,14 +80,15 @@ def test_thinkplot_show_save():
         pass  # Expected in headless environment
     
     try:
-        thinkplot.Save('test_plot.png')
+        with tempfile.TemporaryDirectory() as tmpdir:
+            thinkplot.Save(os.path.join(tmpdir, 'test_plot'), formats=['png'])
     except:
         pass  # Expected without actual plot
 
 
 def test_thinkplot_file_exists():
     """Test that thinkplot source file exists and has content."""
-    thinkplot_path = '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/think-plot/thinkplot/thinkplot.py'
+    thinkplot_path = './src/think-plot/thinkplot/thinkplot.py'
     if not (os.path.exists(thinkplot_path)):
         pytest.fail("assertion failed: os.path.exists(thinkplot_path)")
     
@@ -121,8 +122,10 @@ def test_thinkplot_histogram():
     # Create histogram data
     data = np.random.normal(0, 1, 1000)
     
-    # Test histogram
-    thinkplot.Hist(data, label='normal', color='blue', bins=30)
+    # Test histogram with a Pmf object
+    import thinkbayes
+    pmf = thinkbayes.Pmf(data)
+    thinkplot.Hist(pmf, label='normal', color='blue')
     
     try:
         thinkplot.Show()
@@ -179,7 +182,7 @@ def test_thinkplot_fill_between():
 def test_thinkplot_with_pmf_cdf():
     """Test thinkplot with PMF and CDF objects."""
     # Import thinkbayes for PMF/CDF objects
-    sys.path.insert(0, '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/think-bayes')
+    sys.path.insert(0, './src/think-bayes')
     
     try:
         import thinkbayes
@@ -207,14 +210,14 @@ def test_thinkplot_save_to_file():
         # Create a simple plot
         thinkplot.Plot([1, 2, 3], [1, 4, 9], label='test')
         
-        # Try to save to temporary file
-        save_path = os.path.join(tmpdir, 'test_plot.png')
+        # Save with the thinkplot Save(root, formats) signature
+        root = os.path.join(tmpdir, 'test_plot')
+        save_path = root + '.png'
         try:
-            thinkplot.Save(save_path)
-            # Check if file was created
-            if not (os.path.exists(save_path)):
+            thinkplot.Save(root, formats=['png'])
+            if not os.path.exists(save_path):
                 pytest.fail("assertion failed: os.path.exists(save_path)")
-            if not (os.path.getsize(save_path) > 0):
+            if not os.path.getsize(save_path) > 0:
                 pytest.fail("assertion failed: os.path.getsize(save_path) > 0")
         except (OSError, RuntimeError, ValueError):
             pass  # Might fail in some environments

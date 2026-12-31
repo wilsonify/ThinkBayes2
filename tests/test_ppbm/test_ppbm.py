@@ -9,10 +9,10 @@ def test_ppbm_imports():
     try:
         # Test basic import structure
         import sys
-        sys.path.insert(0, '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/ppbm')
+        sys.path.insert(0, './src/ppbm')
         
         # Check that main directories exist
-        ppbm_path = '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/ppbm/ppbm'
+        ppbm_path = './src/ppbm/ppbm'
         assert os.path.exists(ppbm_path)
         
         # Check that chapter directories exist
@@ -41,7 +41,7 @@ def test_ppbm_imports():
 
 def test_ppbm_setup():
     """Test PPBM setup.py exists and is valid."""
-    setup_path = '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/ppbm/setup.py'
+    setup_path = './src/ppbm/setup.py'
     if os.path.exists(setup_path):
         # Check that setup.py is readable
         with open(setup_path, 'r') as f:
@@ -54,7 +54,7 @@ def test_ppbm_setup():
 
 def test_ppbm_existing_tests():
     """Test that existing PPBM tests can be found."""
-    test_path = '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/ppbm/tests/test_ppbm.py'
+    test_path = './src/ppbm/tests/test_ppbm.py'
     if os.path.exists(test_path):
         # Check that existing test file is readable
         with open(test_path, 'r') as f:

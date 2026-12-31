@@ -8,14 +8,14 @@ from collections import Counter
 # Add the src directory to Python path
 import sys
 import os
-sys.path.insert(0, '/mnt/SSD1/mrepos/github.com/wilsonify/ThinkBayes2/src/think-base')
+sys.path.insert(0, './src/think-base')
 
 try:
     from think_base.src.bayes import thinkbayes
     from think_base.src.bayes import thinkplot
     from think_base.src.bayes import thinkstats
 except ImportError as e:
-    pytest.skip(f"think-base modules not available: {e}")
+    pytest.skip(f"think-base modules not available: {e}", allow_module_level=True)
 
 
 class TestThinkBayesCore:
