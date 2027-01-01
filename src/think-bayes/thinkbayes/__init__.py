@@ -1064,7 +1064,7 @@ class Cdf:
     def __getitem__(self, x):
         return self.Prob(x)
 
-    def __setitem__(self, key):
+    def __setitem__(self, key, value):
         raise UnimplementedMethodException()
 
     def __delitem__(self, key):
